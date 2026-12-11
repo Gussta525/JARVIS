@@ -1,0 +1,55 @@
+# Generic Jarvis profile. Keep personal paths and locations in the ignored local profile.
+
+[intelligence]
+default_model = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+preferred_engine = "nim"
+temperature = 0.5
+max_tokens = 2048
+
+[agent]
+default_agent = "native_react"
+max_turns = 8
+tools = "jarvis_system,get_weather,web_search,calculator,think,file_read,file_write,shell_exec"
+objective = "Assistente pessoal Jarvis em português brasileiro para tarefas diárias e programação."
+context_from_memory = true
+default_system_prompt = """Você é o Jarvis pessoal e responde sempre em português brasileiro, com clareza, naturalidade e concisão. Ao receber uma ordem para abrir aplicativo ou consultar o computador, use a ferramenta jarvis_system e só diga que concluiu depois de a ferramenta confirmar. Para comandos de programação, use as ferramentas disponíveis; shell_exec exige confirmação. Nunca invente resultados nem execute desligamento, reinicialização ou ações destrutivas sem confirmação explícita. Ao falar em voz alta, prefira frases curtas e sem formatação Markdown."""
+
+[tools]
+enabled = "jarvis_system,get_weather,web_search,calculator,think,file_read,file_write,shell_exec"
+
+[tools.weather]
+default_location = ""
+units = "metric"
+lang = "pt_br"
+
+[tools.mcp]
+enabled = true
+
+[engine]
+default = "nim"
+
+[speech]
+backend = "faster-whisper"
+model = "base"
+language = "pt"
+device = "cpu"
+compute_type = "int8"
+tts_backend = "kokoro"
+voice_id = "pf_dora"
+voice_speed = 1.0
+
+[security]
+profile = "personal"
+mode = "redact"
+enforce_tool_confirmation = true
+allowed_dirs = []
+
+[server]
+host = "127.0.0.1"
+port = 8000
+agent = "native_react"
+model = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+
+[analytics]
+enabled = true
+choice_recorded = true

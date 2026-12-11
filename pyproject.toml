@@ -123,6 +123,22 @@ voice = [
     "sounddevice>=0.5",  # play_wav / record_until_silence in speech/voice_io.py
     "numpy>=1.24",
 ]
+voice-windows = [
+    "pyttsx3>=2.90; sys_platform == 'win32'",
+    "sounddevice>=0.5",
+    "soundfile>=0.12",
+    "pycaw>=20240210; sys_platform == 'win32'",
+    "comtypes>=1.2; sys_platform == 'win32'",
+]
+wakeword-windows = [
+    "openwakeword>=0.6; sys_platform == 'win32'",
+    "sounddevice>=0.5; sys_platform == 'win32'",
+]
+desktop-launcher = [
+    "pystray>=0.19.5; sys_platform == 'win32'",
+    "pillow>=10; sys_platform == 'win32'",
+    "pyinstaller>=6.11; sys_platform == 'win32'",
+]
 openhands = ["openhands-sdk>=1.0; python_version >= '3.12'"]
 # Apple Foundation Models (on-device AFM 3). Needs an Apple Silicon Mac on
 # macOS 26+ with Apple Intelligence enabled. The SDK compiles Swift bindings

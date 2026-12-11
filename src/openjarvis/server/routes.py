@@ -1250,6 +1250,11 @@ async def list_models(request: Request) -> ModelListResponse:
     active_model = getattr(request.app.state, "model", "")
     if active_model and active_model in model_ids:
         model_ids = [active_model] + [m for m in model_ids if m != active_model]
+    elif active_model and _engine_key_for_model(engine, active_model) == "nim":
+        # A hosted NIM may accept a configured model ID even when its model
+        # catalogue endpoint is unavailable or omits early-access models.
+        # Keep the profile's selected NIM model usable in the UI picker.
+        model_ids.insert(0, active_model)
 
     return ModelListResponse(
         data=[

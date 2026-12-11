@@ -43,6 +43,9 @@ Thumbs.db
 !.env.example
 !**/.env.example
 
+# Per-user Jarvis profile can contain local paths and location.
+/configs/openjarvis/gusta-jarvis.toml
+
 # Project
 *.sqlite
 *.db

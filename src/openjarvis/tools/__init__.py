@@ -42,6 +42,7 @@ _BUILTIN_TOOL_MODULES = (
     "audio_tool",
     "knowledge_tools",
     "text_to_speech",
+    "jarvis_system",
     "digest_collect",
     "scan_chunks",
     "knowledge_sql",
